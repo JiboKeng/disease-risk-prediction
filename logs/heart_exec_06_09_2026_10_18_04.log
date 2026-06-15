@@ -1,0 +1,13 @@
+[ 2026-06-09 10:18:04,598 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-09 10:18:04,598 ] 21 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-09 10:18:04,741 ] 32 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-09 10:18:04,753 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-09 10:18:04,755 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-09 10:18:04,758 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-09 10:18:04,759 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-09 10:18:04,759 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-09 10:18:04,759 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-09 10:18:04,759 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-09 10:18:04,779 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-09 10:18:06,146 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-09 10:18:06,148 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.

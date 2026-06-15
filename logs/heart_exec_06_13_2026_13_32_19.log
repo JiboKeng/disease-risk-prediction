@@ -1,0 +1,26 @@
+[ 2026-06-13 13:32:21,629 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 13:32:21,647 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:32:21,666 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 13:32:21,666 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 13:32:21,800 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 13:32:21,815 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 13:32:21,819 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 13:32:21,822 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 13:32:21,823 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 13:32:21,823 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 13:32:21,823 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 13:32:21,823 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 13:32:21,823 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:32:21,824 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 13:32:23,197 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 13:32:23,203 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 13:32:23,210 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:32:23,217 ] 50 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\JIBO\\data_science_projects\\disease_risk_prediction_project\\artifacts\\processed_clinical_data.csv'
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 26, in run_entire_pipeline
+    processor = ClinicalDataProcessor(config_path=config_path)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\cleaning_and_more_preprocessing.py", line 31, in __init__
+    os.makedirs(self.processed_data_path, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 228, in makedirs
+FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\JIBO\\data_science_projects\\disease_risk_prediction_project\\artifacts\\processed_clinical_data.csv'

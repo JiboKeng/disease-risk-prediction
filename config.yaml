@@ -1,0 +1,244 @@
+database:
+  batch_size: 920
+  target_table: extracted_raw_clinical_data
+eda_insights:
+  columns_to_drop:
+  - ca
+  - thal
+  imputation_strategy:
+    age: mean
+    chol: mean
+    cp: mode
+    exang: mode
+    fbs: mode
+    oldpeak: median
+    restecg: mode
+    sex: mode
+    slope: mode
+    thalach: mean
+    trestbps: median
+etl:
+  expected_column_count: 76
+  missing_value_placeholder: '-9'
+  targets:
+  - new.data
+  - hungarian.data
+  - switzerland.data
+  - long-beach-va.data
+etl_insights:
+  anomalies_logged: 308
+  last_pipeline_run: '2026-06-14 07:00:07'
+  records_ingested: 617
+evaluation_metrics:
+  accuracy: accuracy
+  f1: f1
+  precision: precision
+  recall: recall
+mlflow_settings:
+  experiment_name: cardiovascular_risk
+model_registry:
+  decision_tree:
+    criterion:
+    - gini
+    - entropy
+    - log_loss
+    max_depth:
+    - 3
+    - 5
+    - 10
+    - 15
+    - null
+    max_features:
+    - sqrt
+    - log2
+    - null
+    min_samples_leaf:
+    - 1
+    - 2
+    - 4
+    min_samples_split:
+    - 2
+    - 5
+    - 10
+  knn:
+    algorithm:
+    - auto
+    - ball_tree
+    - kd_tree
+    leaf_size:
+    - 20
+    - 30
+    - 40
+    n_neighbors:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    p:
+    - 1
+    - 2
+    weights:
+    - uniform
+    - distance
+  random_forest:
+    bootstrap:
+    - true
+    - false
+    max_depth:
+    - 5
+    - 10
+    - 15
+    - null
+    max_features:
+    - sqrt
+    - log2
+    min_samples_leaf:
+    - 1
+    - 2
+    - 4
+    min_samples_split:
+    - 2
+    - 5
+    - 10
+    n_estimators:
+    - 50
+    - 100
+    - 200
+    - 300
+    random_state:
+    - 42
+  xgboost:
+    colsample_bytree:
+    - 0.8
+    - 0.9
+    - 1.0
+    eval_metric:
+    - auc
+    - logloss
+    learning_rate:
+    - 0.01
+    - 0.05
+    - 0.1
+    max_depth:
+    - 3
+    - 5
+    - 7
+    min_child_weight:
+    - 1
+    - 3
+    - 5
+    n_estimators:
+    - 100
+    - 200
+    - 300
+    objective:
+    - binary:logistic
+    random_state:
+    - 42
+    scale_pos_weight:
+    - 1
+    - 3
+    - 5
+    subsample:
+    - 0.8
+    - 0.9
+    - 1.0
+paths:
+  artifacts_dir: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts
+  models_dir: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\models
+  plots_dir: artifacts/plots/
+  processed_data_path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+  raw_data_dir: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\data
+preprocessing:
+  categorical_features:
+  - sex
+  - cp
+  - fbs
+  - restecg
+  - exang
+  - slope
+  - ca
+  - thal
+  data_types:
+    age: float64
+    ca: object
+    chol: float64
+    cp: object
+    exang: object
+    fbs: object
+    oldpeak: float64
+    restecg: object
+    sex: object
+    slope: object
+    target: int64
+    thal: object
+    thalach: float64
+    trestbps: float64
+  drop_threshold_percent: 50.0
+  impossible_bounds:
+    age:
+      lower: 0.0
+      upper: 120.0
+    oldpeak:
+      lower: 0.0
+      upper: 10.0
+    thalach:
+      lower: 40.0
+      upper: 220.0
+    trestbps:
+      lower: 50.0
+      upper: 250.0
+  numerical_features:
+  - age
+  - trestbps
+  - chol
+  - thalach
+  - oldpeak
+  placeholder_values:
+  - -9
+  - -9.0
+  - '-9'
+  - '-9.0'
+  read_query: SELECT `2` AS age, `3` AS sex, `8` AS cp, `9` AS trestbps, `11` AS chol,
+    `15` AS fbs, `18` AS restecg, `31` AS thalach, `37` AS exang, `39` AS oldpeak,
+    `40` AS slope, `43` AS ca, `50` AS thal, `57` AS target FROM masterdata_sql.master_table;
+  target: target
+preprocessing_two:
+  default_method: label
+  encoding: null
+  features:
+    categorical:
+    - sex
+    - cp
+    - fbs
+    - restecg
+    - exang
+    - slope
+    - oldpeak_ordinal
+    - bp_ordinal
+    - ca
+    - thal
+    numerical:
+    - age
+    - trestbps
+    - chol
+    - thalach
+    - oldpeak
+    target: target
+  overrides:
+    chest_pain_type: onehot
+    resting_ecg: onehot
+    st_slope: onehot
+validation_gate:
+  expected_column_count: 14
+  imbalance_warning_threshold: 15.0
+  max_allowable_missing_pct: 0.0
+  require_binary_target: true
+  target_column: target

@@ -1,0 +1,29 @@
+[ 2026-06-13 07:34:12,254 ] 12 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 07:34:12,267 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 07:34:12,282 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 07:34:12,283 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 07:34:12,395 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 07:34:12,407 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 07:34:12,409 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 07:34:12,412 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 07:34:12,412 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 07:34:12,412 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 07:34:12,413 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 07:34:12,413 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 07:34:12,413 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 07:34:12,413 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 07:34:13,736 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 07:34:13,741 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 07:34:13,748 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 07:34:13,755 ] 77 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 07:34:13,755 ] 81 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 07:34:13,755 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 07:34:13,901 ] 91 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 07:34:13,901 ] 44 heartDiagnostics - ERROR - CRITICAL: PIPELINE HALTED ABNORMALLY. Diagnostic Exception: 'column_mapping'
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 25, in run_entire_pipeline
+    standardized_df = processor.fetch_and_standardize()
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\cleaning_and_more_preprocessing.py", line 94, in fetch_and_standardize
+    mapping = cfg['column_mapping']
+              ~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'column_mapping'

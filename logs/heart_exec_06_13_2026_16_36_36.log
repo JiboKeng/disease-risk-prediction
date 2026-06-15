@@ -1,0 +1,211 @@
+[ 2026-06-13 16:36:43,111 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 16:36:43,126 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 16:36:43,161 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 16:36:43,161 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 16:36:43,361 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 16:36:43,380 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 16:36:43,384 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 16:36:43,388 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 16:36:43,390 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 16:36:43,390 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 16:36:43,390 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 16:36:43,390 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 16:36:43,390 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 16:36:43,391 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 16:36:45,035 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 16:36:45,040 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 16:36:45,048 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 16:36:45,056 ] 78 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 16:36:45,056 ] 82 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 16:36:45,056 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 16:36:45,206 ] 92 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 16:36:45,226 ] 108 heartDiagnostics - INFO - Purged 2 identical duplicate records from matrix.
+[ 2026-06-13 16:36:45,227 ] 121 heartDiagnostics - INFO - Triggering Automated EDA Engine for live diagnostic telemetry...
+[ 2026-06-13 16:36:45,228 ] 30 heartDiagnostics - WARNING - [oldpeak] Found 12 totally impossible states. Enforcing bounds: 0.0 to 10.0.
+[ 2026-06-13 16:36:45,229 ] 30 heartDiagnostics - WARNING - [trestbps] Found 1 totally impossible states. Enforcing bounds: 50.0 to 250.0.
+[ 2026-06-13 16:36:45,230 ] 80 heartDiagnostics - INFO - Generating Univariate Visualizations...
+[ 2026-06-13 16:36:45,860 ] 95 heartDiagnostics - INFO - Generating Bivariate Visualizations against Target...
+[ 2026-06-13 16:36:46,498 ] 36 heartDiagnostics - INFO - Initiating Automated Quality & Distribution Assessment...
+[ 2026-06-13 16:36:46,499 ] 44 heartDiagnostics - WARNING - Feature 'ca' exceeds missing threshold (98.2%). Flagging for drop.
+[ 2026-06-13 16:36:46,499 ] 44 heartDiagnostics - WARNING - Feature 'thal' exceeds missing threshold (76.9%). Flagging for drop.
+[ 2026-06-13 16:36:46,499 ] 56 heartDiagnostics - INFO - [age] Distribution Skewness: -0.18
+[ 2026-06-13 16:36:46,501 ] 56 heartDiagnostics - INFO - [trestbps] Distribution Skewness: 0.45
+[ 2026-06-13 16:36:46,503 ] 56 heartDiagnostics - INFO - [chol] Distribution Skewness: -0.23
+[ 2026-06-13 16:36:46,504 ] 56 heartDiagnostics - INFO - [thalach] Distribution Skewness: -0.05
+[ 2026-06-13 16:36:46,505 ] 56 heartDiagnostics - INFO - [oldpeak] Distribution Skewness: 1.03
+[ 2026-06-13 16:36:46,511 ] 76 heartDiagnostics - INFO - EDA Insights successfully committed to config.yaml.
+[ 2026-06-13 16:36:46,521 ] 136 heartDiagnostics - WARNING - Truncated columns violating 50% missing threshold: ['ca', 'thal']
+[ 2026-06-13 16:36:46,521 ] 139 heartDiagnostics - INFO - Executing dynamic imputation strategies based on skew/outlier presence...
+[ 2026-06-13 16:36:46,522 ] 152 heartDiagnostics - INFO - Resolved NaN values in [chol] using mean strategy.
+[ 2026-06-13 16:36:46,524 ] 152 heartDiagnostics - INFO - Resolved NaN values in [exang] using mode strategy.
+[ 2026-06-13 16:36:46,524 ] 152 heartDiagnostics - INFO - Resolved NaN values in [fbs] using mode strategy.
+[ 2026-06-13 16:36:46,525 ] 152 heartDiagnostics - INFO - Resolved NaN values in [oldpeak] using median strategy.
+[ 2026-06-13 16:36:46,525 ] 152 heartDiagnostics - INFO - Resolved NaN values in [restecg] using mode strategy.
+[ 2026-06-13 16:36:46,525 ] 152 heartDiagnostics - INFO - Resolved NaN values in [slope] using mode strategy.
+[ 2026-06-13 16:36:46,526 ] 152 heartDiagnostics - INFO - Resolved NaN values in [thalach] using mean strategy.
+[ 2026-06-13 16:36:46,526 ] 152 heartDiagnostics - INFO - Resolved NaN values in [trestbps] using median strategy.
+[ 2026-06-13 16:36:46,526 ] 161 heartDiagnostics - INFO - Executing clinical feature engineering step...
+[ 2026-06-13 16:36:46,529 ] 168 heartDiagnostics - INFO - Successfully calculated 3-stage severity maps: [oldpeak_ordinal]
+[ 2026-06-13 16:36:46,530 ] 177 heartDiagnostics - INFO - Successfully engineered 3-stage diagnostic brackets: [bp_ordinal]
+[ 2026-06-13 16:36:46,530 ] 32 heartDiagnostics - INFO - Writing fully processed matrix to disk path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 16:36:47,049 ] 22 heartDiagnostics - INFO - Initializing Runtime Data Quality Gate...
+[ 2026-06-13 16:36:47,055 ] 80 heartDiagnostics - INFO - Target Distribution Check Passed (Healthy): Class 0 (40.0%), Class 1 (60.0%)
+[ 2026-06-13 16:36:47,055 ] 45 heartDiagnostics - INFO - Initializing hyperparameter tuning and model optimization sweeps...
+[ 2026-06-13 16:36:47,071 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 16:36:51,207 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=6, connect=6, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:37:00,256 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=5, connect=5, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:37:12,450 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=4, connect=4, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:37:32,995 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=3, connect=3, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:38:09,515 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=2, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:39:18,355 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=1, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:41:22,425 ] 869 urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=0, read=7, redirect=7, status=7)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")': /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk
+[ 2026-06-13 16:41:26,506 ] 53 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: API request to http://localhost:5000/api/2.0/mlflow/experiments/get-by-name failed with exception HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk (Caused by NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3568.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3568.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3568.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  [Previous line repeated 4 more times]
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk (Caused by NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\rest_utils.py", line 292, in http_request
+    return _get_http_response_with_retries(
+        method,
+    ...<10 lines>...
+        **kwargs,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\request_utils.py", line 282, in _get_http_response_with_retries
+    return session.request(method, url, allow_redirects=allow_redirects, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk (Caused by NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 46, in run_entire_pipeline
+    trainer = ExperimentManager(config_path=config_path)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\train.py", line 46, in __init__
+    mlflow.set_experiment(self.config['mlflow_settings']['experiment_name'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\tracking\fluent.py", line 209, in set_experiment
+    experiment = client.get_experiment_by_name(experiment_name)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\tracking\_tracking_service\client.py", line 283, in get_experiment_by_name
+    return self.store.get_experiment_by_name(name)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\store\tracking\rest_store.py", line 1120, in get_experiment_by_name
+    response_proto = self._call_endpoint(GetExperimentByName, req_body)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\store\tracking\rest_store.py", line 243, in _call_endpoint
+    return call_endpoint(
+        self.get_host_creds(),
+    ...<4 lines>...
+        retry_timeout_seconds=retry_timeout_seconds,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\rest_utils.py", line 665, in call_endpoint
+    response = http_request(**call_kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\rest_utils.py", line 315, in http_request
+    raise MlflowException(f"API request to {url} failed with exception {e}")
+mlflow.exceptions.MlflowException: API request to http://localhost:5000/api/2.0/mlflow/experiments/get-by-name failed with exception HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/2.0/mlflow/experiments/get-by-name?experiment_name=cardiovascular_risk (Caused by NewConnectionError("HTTPConnection(host='localhost', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))

@@ -1,0 +1,7 @@
+[ 2026-06-13 06:18:07,638 ] 12 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 06:18:07,644 ] 44 heartDiagnostics - ERROR - CRITICAL: PIPELINE HALTED ABNORMALLY. Diagnostic Exception: 'processed_data_path'
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 17, in run_entire_pipeline
+    processed_data_path = config['paths']['processed_data_path']
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'processed_data_path'

@@ -1,0 +1,66 @@
+[ 2026-06-13 18:28:33,127 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 18:28:33,145 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:28:33,160 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 18:28:33,160 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 18:28:33,270 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 18:28:33,284 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 18:28:33,287 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 18:28:33,290 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 18:28:33,291 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 18:28:33,291 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 18:28:33,291 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 18:28:33,291 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 18:28:33,291 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:28:33,291 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 18:28:34,648 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 18:28:34,656 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 18:28:34,665 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:28:34,674 ] 83 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 18:28:34,674 ] 87 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 18:28:34,674 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 18:28:34,822 ] 97 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 18:28:34,831 ] 113 heartDiagnostics - INFO - Purged 2 identical duplicate records from matrix.
+[ 2026-06-13 18:28:34,833 ] 126 heartDiagnostics - INFO - Triggering Automated EDA Engine for live diagnostic telemetry...
+[ 2026-06-13 18:28:34,835 ] 30 heartDiagnostics - WARNING - [oldpeak] Found 12 totally impossible states. Enforcing bounds: 0.0 to 10.0.
+[ 2026-06-13 18:28:34,837 ] 30 heartDiagnostics - WARNING - [trestbps] Found 1 totally impossible states. Enforcing bounds: 50.0 to 250.0.
+[ 2026-06-13 18:28:34,838 ] 80 heartDiagnostics - INFO - Generating Univariate Visualizations...
+[ 2026-06-13 18:28:35,475 ] 95 heartDiagnostics - INFO - Generating Bivariate Visualizations against Target...
+[ 2026-06-13 18:28:36,261 ] 36 heartDiagnostics - INFO - Initiating Automated Quality & Distribution Assessment...
+[ 2026-06-13 18:28:36,262 ] 44 heartDiagnostics - WARNING - Feature 'ca' exceeds missing threshold (98.2%). Flagging for drop.
+[ 2026-06-13 18:28:36,262 ] 44 heartDiagnostics - WARNING - Feature 'thal' exceeds missing threshold (76.9%). Flagging for drop.
+[ 2026-06-13 18:28:36,262 ] 56 heartDiagnostics - INFO - [age] Distribution Skewness: -0.18
+[ 2026-06-13 18:28:36,263 ] 56 heartDiagnostics - INFO - [trestbps] Distribution Skewness: 0.45
+[ 2026-06-13 18:28:36,264 ] 56 heartDiagnostics - INFO - [chol] Distribution Skewness: -0.23
+[ 2026-06-13 18:28:36,265 ] 56 heartDiagnostics - INFO - [thalach] Distribution Skewness: -0.05
+[ 2026-06-13 18:28:36,266 ] 56 heartDiagnostics - INFO - [oldpeak] Distribution Skewness: 1.03
+[ 2026-06-13 18:28:36,275 ] 76 heartDiagnostics - INFO - EDA Insights successfully committed to config.yaml.
+[ 2026-06-13 18:28:36,287 ] 141 heartDiagnostics - WARNING - Truncated columns violating 50% missing threshold: ['ca', 'thal']
+[ 2026-06-13 18:28:36,287 ] 144 heartDiagnostics - INFO - Executing dynamic imputation strategies based on skew/outlier presence...
+[ 2026-06-13 18:28:36,288 ] 157 heartDiagnostics - INFO - Resolved NaN values in [chol] using mean strategy.
+[ 2026-06-13 18:28:36,288 ] 157 heartDiagnostics - INFO - Resolved NaN values in [exang] using mode strategy.
+[ 2026-06-13 18:28:36,289 ] 157 heartDiagnostics - INFO - Resolved NaN values in [fbs] using mode strategy.
+[ 2026-06-13 18:28:36,289 ] 157 heartDiagnostics - INFO - Resolved NaN values in [oldpeak] using median strategy.
+[ 2026-06-13 18:28:36,290 ] 157 heartDiagnostics - INFO - Resolved NaN values in [restecg] using mode strategy.
+[ 2026-06-13 18:28:36,290 ] 157 heartDiagnostics - INFO - Resolved NaN values in [slope] using mode strategy.
+[ 2026-06-13 18:28:36,290 ] 157 heartDiagnostics - INFO - Resolved NaN values in [thalach] using mean strategy.
+[ 2026-06-13 18:28:36,291 ] 157 heartDiagnostics - INFO - Resolved NaN values in [trestbps] using median strategy.
+[ 2026-06-13 18:28:36,291 ] 166 heartDiagnostics - INFO - Executing clinical feature engineering step...
+[ 2026-06-13 18:28:36,292 ] 173 heartDiagnostics - INFO - Successfully calculated 3-stage severity maps: [oldpeak_ordinal]
+[ 2026-06-13 18:28:36,293 ] 182 heartDiagnostics - INFO - Successfully engineered 3-stage diagnostic brackets: [bp_ordinal]
+[ 2026-06-13 18:28:36,293 ] 32 heartDiagnostics - INFO - Writing fully processed matrix to disk path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 18:28:36,808 ] 22 heartDiagnostics - INFO - Initializing Runtime Data Quality Gate...
+[ 2026-06-13 18:28:36,811 ] 80 heartDiagnostics - INFO - Target Distribution Check Passed (Healthy): Class 0 (40.0%), Class 1 (60.0%)
+[ 2026-06-13 18:28:36,811 ] 45 heartDiagnostics - INFO - Initializing hyperparameter tuning and model optimization sweeps...
+[ 2026-06-13 18:28:36,829 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:28:38,915 ] 59 heartDiagnostics - INFO - Extracting analytical targets from storage array: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 18:28:38,934 ] 93 heartDiagnostics - INFO - Data partitioning completed. Training rows: 492 | Test rows: 123
+[ 2026-06-13 18:28:38,946 ] 66 heartDiagnostics - INFO - Assembling ColumnTransformer paths. One-Hot features: [] | Ordinal encoded: ['sex', 'cp', 'fbs', 'restecg', 'exang', 'slope', 'oldpeak_ordinal', 'bp_ordinal']
+[ 2026-06-13 18:28:38,946 ] 53 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: 'evaluation_metrics'
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 48, in run_entire_pipeline
+    trainer.run_experiment_suite()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\train.py", line 111, in run_experiment_suite
+    metrics_to_compute = registry['evaluation_metrics']
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'evaluation_metrics'

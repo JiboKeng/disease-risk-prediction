@@ -1,0 +1,60 @@
+[ 2026-06-13 13:34:18,126 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 13:34:18,143 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:34:18,168 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 13:34:18,168 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 13:34:18,324 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 13:34:18,341 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 13:34:18,344 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 13:34:18,347 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 13:34:18,348 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 13:34:18,349 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 13:34:18,349 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 13:34:18,349 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 13:34:18,349 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:34:18,349 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 13:34:19,690 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 13:34:19,695 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 13:34:19,702 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 13:34:19,708 ] 78 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 13:34:19,708 ] 82 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 13:34:19,708 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 13:34:19,839 ] 92 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 13:34:19,860 ] 108 heartDiagnostics - INFO - Purged 2 identical duplicate records from matrix.
+[ 2026-06-13 13:34:19,860 ] 121 heartDiagnostics - INFO - Triggering Automated EDA Engine for live diagnostic telemetry...
+[ 2026-06-13 13:34:19,861 ] 30 heartDiagnostics - WARNING - [oldpeak] Found 12 totally impossible states. Enforcing bounds: 0.0 to 10.0.
+[ 2026-06-13 13:34:19,862 ] 30 heartDiagnostics - WARNING - [trestbps] Found 1 totally impossible states. Enforcing bounds: 50.0 to 250.0.
+[ 2026-06-13 13:34:19,863 ] 80 heartDiagnostics - INFO - Generating Univariate Visualizations...
+[ 2026-06-13 13:34:20,407 ] 95 heartDiagnostics - INFO - Generating Bivariate Visualizations against Target...
+[ 2026-06-13 13:34:20,992 ] 36 heartDiagnostics - INFO - Initiating Automated Quality & Distribution Assessment...
+[ 2026-06-13 13:34:20,993 ] 44 heartDiagnostics - WARNING - Feature 'ca' exceeds missing threshold (98.2%). Flagging for drop.
+[ 2026-06-13 13:34:20,993 ] 44 heartDiagnostics - WARNING - Feature 'thal' exceeds missing threshold (76.9%). Flagging for drop.
+[ 2026-06-13 13:34:20,994 ] 56 heartDiagnostics - INFO - [age] Distribution Skewness: -0.18
+[ 2026-06-13 13:34:20,995 ] 56 heartDiagnostics - INFO - [trestbps] Distribution Skewness: 0.45
+[ 2026-06-13 13:34:20,996 ] 56 heartDiagnostics - INFO - [chol] Distribution Skewness: -0.23
+[ 2026-06-13 13:34:20,997 ] 56 heartDiagnostics - INFO - [thalach] Distribution Skewness: -0.05
+[ 2026-06-13 13:34:20,998 ] 56 heartDiagnostics - INFO - [oldpeak] Distribution Skewness: 1.03
+[ 2026-06-13 13:34:21,005 ] 76 heartDiagnostics - INFO - EDA Insights successfully committed to config.yaml.
+[ 2026-06-13 13:34:21,011 ] 136 heartDiagnostics - WARNING - Truncated columns violating 50% missing threshold: ['ca', 'thal']
+[ 2026-06-13 13:34:21,011 ] 139 heartDiagnostics - INFO - Executing dynamic imputation strategies based on skew/outlier presence...
+[ 2026-06-13 13:34:21,011 ] 152 heartDiagnostics - INFO - Resolved NaN values in [chol] using mean strategy.
+[ 2026-06-13 13:34:21,013 ] 152 heartDiagnostics - INFO - Resolved NaN values in [exang] using mode strategy.
+[ 2026-06-13 13:34:21,014 ] 152 heartDiagnostics - INFO - Resolved NaN values in [fbs] using mode strategy.
+[ 2026-06-13 13:34:21,014 ] 152 heartDiagnostics - INFO - Resolved NaN values in [oldpeak] using median strategy.
+[ 2026-06-13 13:34:21,015 ] 152 heartDiagnostics - INFO - Resolved NaN values in [restecg] using mode strategy.
+[ 2026-06-13 13:34:21,015 ] 152 heartDiagnostics - INFO - Resolved NaN values in [slope] using mode strategy.
+[ 2026-06-13 13:34:21,015 ] 152 heartDiagnostics - INFO - Resolved NaN values in [thalach] using mean strategy.
+[ 2026-06-13 13:34:21,016 ] 152 heartDiagnostics - INFO - Resolved NaN values in [trestbps] using median strategy.
+[ 2026-06-13 13:34:21,016 ] 161 heartDiagnostics - INFO - Executing clinical feature engineering step...
+[ 2026-06-13 13:34:21,016 ] 170 heartDiagnostics - WARNING - st_depression feature missing. Skipping calculation for oldpeak_ordinal.
+[ 2026-06-13 13:34:21,016 ] 179 heartDiagnostics - WARNING - resting_blood_pressure feature missing. Skipping calculation for bp_ordinal.
+[ 2026-06-13 13:34:21,016 ] 32 heartDiagnostics - INFO - Writing fully processed matrix to disk path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 13:34:21,533 ] 24 heartDiagnostics - INFO - Initializing Runtime Data Quality Gate...
+[ 2026-06-13 13:34:21,538 ] 41 heartDiagnostics - ERROR - Data Gate Failure: Expected 14 columns, found 12.
+[ 2026-06-13 13:34:21,538 ] 50 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: Data Validation Error: Structural column mismatch.
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 41, in run_entire_pipeline
+    gatekeeper.execute_quality_checks()  # Will now pass cleanly!
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\data_validation_gate.py", line 42, in execute_quality_checks
+    raise ValueError("Data Validation Error: Structural column mismatch.")
+ValueError: Data Validation Error: Structural column mismatch.

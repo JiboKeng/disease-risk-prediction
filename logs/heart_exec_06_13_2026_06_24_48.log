@@ -1,0 +1,27 @@
+[ 2026-06-13 06:24:51,809 ] 12 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 06:24:51,820 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 06:24:51,821 ] 21 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 06:24:52,099 ] 32 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 06:24:52,119 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 06:24:52,122 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 06:24:52,125 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 06:24:52,128 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 06:24:52,128 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 06:24:52,128 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 06:24:52,128 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 06:24:52,155 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 06:24:53,772 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 06:24:53,777 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 06:24:53,789 ] 77 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 06:24:53,789 ] 81 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 06:24:53,789 ] 56 heartDiagnostics - ERROR - Query Pitfall: Failed to execute [SELECT `2` AS age, `3` AS sex, `8` AS cp, `9` AS trestbps, `11` AS chol, `15` AS fbs, `18` AS restecg, `31` AS thalach, `37` AS exang, `39` AS oldpeak, `40` AS slope, `43` AS ca, `50` AS thal, `57` AS target FROM masterdata_sql.master_table;]. Error: 'DatabaseManager' object has no attribute 'engine'
+[ 2026-06-13 06:24:53,789 ] 44 heartDiagnostics - ERROR - CRITICAL: PIPELINE HALTED ABNORMALLY. Diagnostic Exception: 'DatabaseManager' object has no attribute 'engine'
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 25, in run_entire_pipeline
+    standardized_df = processor.fetch_and_standardize()
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\cleaning_and_more_preprocessing.py", line 82, in fetch_and_standardize
+    df = self.db.query_to_df(cfg['read_query'])
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\database.py", line 52, in query_to_df
+    with self.engine.connect() as conn:
+         ^^^^^^^^^^^
+AttributeError: 'DatabaseManager' object has no attribute 'engine'

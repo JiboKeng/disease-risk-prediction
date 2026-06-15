@@ -1,0 +1,37 @@
+
+# Environment variables and private keys
+.env
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python caching 
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local database storage & MLflow caches
+mlruns/
+mlflow.db
+*.sqlite3
+*.db
+
+# Heavy Machine Learning Data
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/mlflow_store/*
+!artifacts/mlflow_store/.gitkeep
+data/
+*.csv
+*.joblib
+*.pkl
+*.parquet
+
+# IDE Configurations & OS tracking metadata
+.vscode/
+.idea/
+.pytest_cache/
+*.DS_Store

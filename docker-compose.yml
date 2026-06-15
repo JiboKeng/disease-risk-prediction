@@ -1,0 +1,80 @@
+
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: clinical_mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: clinical_metrics_store
+      MYSQL_ROOT_PASSWORD: root_secure_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p=root_secure_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mlflow_server:
+    image: ghcr.io/mlflow/mlflow:v2.11.3
+    container_name: production_mlflow_tracking
+    restart: always
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_artifacts:/mlflow_store
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    command: >
+      mlflow server 
+      --backend-store-uri sqlite:///mlflow_store/mlflow.db 
+      --default-artifact-root /mlflow_store/artifacts 
+      --host 0.0.0.0 
+      --port 5000
+
+  
+  # Service 3: FastAPI inference application gateway
+  
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inference_api_service
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - MODELS_DIR=/app/artifacts/models
+      - MLFLOW_TRACKING_URI=http://mlflow_server:5000
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=root_secure_password
+      - DB_NAME=clinical_metrics_store
+    volumes:
+      - ./artifacts:/app/artifacts  # Dynamically binds your local trained pipeline models
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow_server:
+        condition: service_started
+
+volumes:
+  mysql_data:
+  mlflow_artifacts:

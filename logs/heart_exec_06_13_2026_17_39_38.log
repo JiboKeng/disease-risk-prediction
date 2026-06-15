@@ -1,0 +1,419 @@
+[ 2026-06-13 17:39:41,707 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 17:39:41,724 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 17:39:41,742 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 17:39:41,742 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 17:39:41,865 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 17:39:41,879 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 17:39:41,881 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 17:39:41,884 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 17:39:41,885 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 17:39:41,885 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 17:39:41,885 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 17:39:41,885 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 17:39:41,885 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 17:39:41,885 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 17:39:43,185 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 17:39:43,191 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 17:39:43,199 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 17:39:43,207 ] 78 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 17:39:43,207 ] 82 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 17:39:43,207 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 17:39:43,365 ] 92 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 17:39:43,385 ] 108 heartDiagnostics - INFO - Purged 2 identical duplicate records from matrix.
+[ 2026-06-13 17:39:43,386 ] 121 heartDiagnostics - INFO - Triggering Automated EDA Engine for live diagnostic telemetry...
+[ 2026-06-13 17:39:43,387 ] 30 heartDiagnostics - WARNING - [oldpeak] Found 12 totally impossible states. Enforcing bounds: 0.0 to 10.0.
+[ 2026-06-13 17:39:43,390 ] 30 heartDiagnostics - WARNING - [trestbps] Found 1 totally impossible states. Enforcing bounds: 50.0 to 250.0.
+[ 2026-06-13 17:39:43,391 ] 80 heartDiagnostics - INFO - Generating Univariate Visualizations...
+[ 2026-06-13 17:39:43,927 ] 95 heartDiagnostics - INFO - Generating Bivariate Visualizations against Target...
+[ 2026-06-13 17:39:44,629 ] 36 heartDiagnostics - INFO - Initiating Automated Quality & Distribution Assessment...
+[ 2026-06-13 17:39:44,630 ] 44 heartDiagnostics - WARNING - Feature 'ca' exceeds missing threshold (98.2%). Flagging for drop.
+[ 2026-06-13 17:39:44,630 ] 44 heartDiagnostics - WARNING - Feature 'thal' exceeds missing threshold (76.9%). Flagging for drop.
+[ 2026-06-13 17:39:44,630 ] 56 heartDiagnostics - INFO - [age] Distribution Skewness: -0.18
+[ 2026-06-13 17:39:44,631 ] 56 heartDiagnostics - INFO - [trestbps] Distribution Skewness: 0.45
+[ 2026-06-13 17:39:44,632 ] 56 heartDiagnostics - INFO - [chol] Distribution Skewness: -0.23
+[ 2026-06-13 17:39:44,634 ] 56 heartDiagnostics - INFO - [thalach] Distribution Skewness: -0.05
+[ 2026-06-13 17:39:44,635 ] 56 heartDiagnostics - INFO - [oldpeak] Distribution Skewness: 1.03
+[ 2026-06-13 17:39:44,642 ] 76 heartDiagnostics - INFO - EDA Insights successfully committed to config.yaml.
+[ 2026-06-13 17:39:44,652 ] 136 heartDiagnostics - WARNING - Truncated columns violating 50% missing threshold: ['ca', 'thal']
+[ 2026-06-13 17:39:44,652 ] 139 heartDiagnostics - INFO - Executing dynamic imputation strategies based on skew/outlier presence...
+[ 2026-06-13 17:39:44,653 ] 152 heartDiagnostics - INFO - Resolved NaN values in [chol] using mean strategy.
+[ 2026-06-13 17:39:44,654 ] 152 heartDiagnostics - INFO - Resolved NaN values in [exang] using mode strategy.
+[ 2026-06-13 17:39:44,655 ] 152 heartDiagnostics - INFO - Resolved NaN values in [fbs] using mode strategy.
+[ 2026-06-13 17:39:44,655 ] 152 heartDiagnostics - INFO - Resolved NaN values in [oldpeak] using median strategy.
+[ 2026-06-13 17:39:44,656 ] 152 heartDiagnostics - INFO - Resolved NaN values in [restecg] using mode strategy.
+[ 2026-06-13 17:39:44,656 ] 152 heartDiagnostics - INFO - Resolved NaN values in [slope] using mode strategy.
+[ 2026-06-13 17:39:44,657 ] 152 heartDiagnostics - INFO - Resolved NaN values in [thalach] using mean strategy.
+[ 2026-06-13 17:39:44,657 ] 152 heartDiagnostics - INFO - Resolved NaN values in [trestbps] using median strategy.
+[ 2026-06-13 17:39:44,658 ] 161 heartDiagnostics - INFO - Executing clinical feature engineering step...
+[ 2026-06-13 17:39:44,659 ] 168 heartDiagnostics - INFO - Successfully calculated 3-stage severity maps: [oldpeak_ordinal]
+[ 2026-06-13 17:39:44,660 ] 177 heartDiagnostics - INFO - Successfully engineered 3-stage diagnostic brackets: [bp_ordinal]
+[ 2026-06-13 17:39:44,660 ] 32 heartDiagnostics - INFO - Writing fully processed matrix to disk path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 17:39:45,179 ] 22 heartDiagnostics - INFO - Initializing Runtime Data Quality Gate...
+[ 2026-06-13 17:39:45,183 ] 80 heartDiagnostics - INFO - Target Distribution Check Passed (Healthy): Class 0 (40.0%), Class 1 (60.0%)
+[ 2026-06-13 17:39:45,183 ] 45 heartDiagnostics - INFO - Initializing hyperparameter tuning and model optimization sweeps...
+[ 2026-06-13 17:39:45,195 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 17:39:47,272 ] 59 heartDiagnostics - INFO - Extracting analytical targets from storage array: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 17:39:47,297 ] 93 heartDiagnostics - INFO - Data partitioning completed. Training rows: 492 | Test rows: 123
+[ 2026-06-13 17:39:47,309 ] 61 heartDiagnostics - INFO - Assembling ColumnTransformer paths. One-Hot features: [] | Ordinal encoded: ['sex', 'cp', 'fbs', 'restecg', 'exang', 'slope', 'oldpeak_ordinal', 'bp_ordinal', 'ca', 'thal']
+[ 2026-06-13 17:39:47,310 ] 117 heartDiagnostics - INFO - Initializing hyperparameter grid optimization rules for: [knn]
+[ 2026-06-13 17:39:47,310 ] 123 heartDiagnostics - INFO - Distance-sensitive algorithm detected [KNN]. Nesting StandardScaler within the preprocessor execution lane.
+[ 2026-06-13 17:39:47,614 ] 143 heartDiagnostics - INFO - Executing optimization fit iterations for knn...
+[ 2026-06-13 17:39:52,007 ] 53 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: 
+All the 30 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+6 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 411, in _get_column_indices
+    return [column_names.index(col) for col in selected_columns]
+            ~~~~~~~~~~~~~~~~~~^^^^^
+ValueError: 'ca' is not in list
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_validation.py", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 636, in fit
+    Xt = self._fit(
+        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 716, in fit_transform
+    Xt = self._fit(X, y, routed_params, callback_ctx=callback_ctx)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 319, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 971, in fit_transform
+    self._validate_column_callables(X)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 526, in _validate_column_callables
+    transformer_to_input_indices[name] = _get_column_indices(X, columns)
+                                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 415, in _get_column_indices
+    raise ValueError(msg) from e
+ValueError: Some column names are not columns of the dataframe: {'thal', 'ca'}
+
+--------------------------------------------------------------------------------
+24 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 411, in _get_column_indices
+    return [column_names.index(col) for col in selected_columns]
+            ~~~~~~~~~~~~~~~~~~^^^^^
+ValueError: 'ca' is not in list
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_validation.py", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 636, in fit
+    Xt = self._fit(
+        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 716, in fit_transform
+    Xt = self._fit(X, y, routed_params, callback_ctx=callback_ctx)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 319, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 971, in fit_transform
+    self._validate_column_callables(X)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 526, in _validate_column_callables
+    transformer_to_input_indices[name] = _get_column_indices(X, columns)
+                                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 415, in _get_column_indices
+    raise ValueError(msg) from e
+ValueError: Some column names are not columns of the dataframe: {'ca', 'thal'}
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 48, in run_entire_pipeline
+    trainer.run_experiment_suite()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\train.py", line 144, in run_experiment_suite
+    grid_search.fit(self.X_train, self.y_train)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_search.py", line 1131, in fit
+    self._run_search(evaluate_candidates, callback_ctx=root_callback_ctx)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_search.py", line 1718, in _run_search
+    evaluate_candidates(ParameterGrid(self.param_grid), callback_ctx=search_ctx)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_search.py", line 1107, in evaluate_candidates
+    _warn_or_raise_about_fit_failures(out, self.error_score)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_validation.py", line 478, in _warn_or_raise_about_fit_failures
+    raise ValueError(all_fits_failed_message)
+ValueError: 
+All the 30 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+6 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 411, in _get_column_indices
+    return [column_names.index(col) for col in selected_columns]
+            ~~~~~~~~~~~~~~~~~~^^^^^
+ValueError: 'ca' is not in list
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_validation.py", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 636, in fit
+    Xt = self._fit(
+        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 716, in fit_transform
+    Xt = self._fit(X, y, routed_params, callback_ctx=callback_ctx)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 319, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 971, in fit_transform
+    self._validate_column_callables(X)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 526, in _validate_column_callables
+    transformer_to_input_indices[name] = _get_column_indices(X, columns)
+                                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 415, in _get_column_indices
+    raise ValueError(msg) from e
+ValueError: Some column names are not columns of the dataframe: {'thal', 'ca'}
+
+--------------------------------------------------------------------------------
+24 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 411, in _get_column_indices
+    return [column_names.index(col) for col in selected_columns]
+            ~~~~~~~~~~~~~~~~~~^^^^^
+ValueError: 'ca' is not in list
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\model_selection\_validation.py", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 636, in fit
+    Xt = self._fit(
+        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 716, in fit_transform
+    Xt = self._fit(X, y, routed_params, callback_ctx=callback_ctx)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 565, in _fit
+    X, fitted_transformer = fit_transform_one_cached(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cloned_transformer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        callback_ctx=subcontext,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\joblib\memory.py", line 326, in __call__
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1593, in _fit_transform_one_with_callbacks
+    Xt, transformer = _fit_transform_one(
+                      ~~~~~~~~~~~~~~~~~~^
+        transformer, X, y, weight, message_clsname, message, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\pipeline.py", line 1566, in _fit_transform_one
+    res = transformer.fit_transform(X, y, **params.get("fit_transform", {}))
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 319, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 971, in fit_transform
+    self._validate_column_callables(X)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\compose\_column_transformer.py", line 526, in _validate_column_callables
+    transformer_to_input_indices[name] = _get_column_indices(X, columns)
+                                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\sklearn\utils\_indexing.py", line 415, in _get_column_indices
+    raise ValueError(msg) from e
+ValueError: Some column names are not columns of the dataframe: {'ca', 'thal'}
+

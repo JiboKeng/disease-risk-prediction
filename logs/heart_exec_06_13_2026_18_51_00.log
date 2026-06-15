@@ -1,0 +1,134 @@
+[ 2026-06-13 18:51:05,133 ] 14 heartDiagnostics - INFO - === STARTING END-TO-END CLINICAL PIPELINE ===
+[ 2026-06-13 18:51:05,159 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:51:05,182 ] 115 heartDiagnostics - INFO - Initializing multi-source extraction workflow...
+[ 2026-06-13 18:51:05,182 ] 33 heartDiagnostics - INFO - Triggering database health verification at 127.0.0.1:3306
+[ 2026-06-13 18:51:05,354 ] 44 heartDiagnostics - INFO - [HEALTH CHECK PASSED] Schema target 'masterdata_sql' is online.
+[ 2026-06-13 18:51:05,371 ] 106 heartDiagnostics - INFO - Successfully processed 294 structured records from target: hungarian.data
+[ 2026-06-13 18:51:05,375 ] 106 heartDiagnostics - INFO - Successfully processed 123 structured records from target: switzerland.data
+[ 2026-06-13 18:51:05,379 ] 106 heartDiagnostics - INFO - Successfully processed 200 structured records from target: long-beach-va.data
+[ 2026-06-13 18:51:05,380 ] 140 heartDiagnostics - WARNING - Caught 308 raw structural line anomalies. Reference logged.
+[ 2026-06-13 18:51:05,380 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 0, Columns Found: 90
+[ 2026-06-13 18:51:05,381 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 1, Columns Found: 90
+[ 2026-06-13 18:51:05,381 ] 142 heartDiagnostics - WARNING - Anomaly sample -> File: new.data, Row Index: 2, Columns Found: 90
+[ 2026-06-13 18:51:05,381 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:51:05,381 ] 150 heartDiagnostics - INFO - Streaming 617 raw parsed diagnostic entries directly into MySQL table: 'extracted_raw_clinical_data'
+[ 2026-06-13 18:51:07,557 ] 163 heartDiagnostics - INFO - [SUCCESS] Pipeline data sync layer committed beautifully.
+[ 2026-06-13 18:51:07,573 ] 70 heartDiagnostics - INFO - Operational run-time insights successfully synced to config.yaml manual.
+[ 2026-06-13 18:51:07,600 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:51:07,622 ] 83 heartDiagnostics - INFO - Initiating Preprocessing Pipeline Orchestration...
+[ 2026-06-13 18:51:07,622 ] 87 heartDiagnostics - INFO - Extracting raw telemetry from SQL warehouse...
+[ 2026-06-13 18:51:07,622 ] 82 heartDiagnostics - INFO - Streaming record queries directly from schema target table space...
+[ 2026-06-13 18:51:07,851 ] 97 heartDiagnostics - INFO - Neutralized placeholder targets: [-9, -9.0, '-9', '-9.0']
+[ 2026-06-13 18:51:07,874 ] 113 heartDiagnostics - INFO - Purged 2 identical duplicate records from matrix.
+[ 2026-06-13 18:51:07,875 ] 126 heartDiagnostics - INFO - Triggering Automated EDA Engine for live diagnostic telemetry...
+[ 2026-06-13 18:51:07,877 ] 30 heartDiagnostics - WARNING - [oldpeak] Found 12 totally impossible states. Enforcing bounds: 0.0 to 10.0.
+[ 2026-06-13 18:51:07,882 ] 30 heartDiagnostics - WARNING - [trestbps] Found 1 totally impossible states. Enforcing bounds: 50.0 to 250.0.
+[ 2026-06-13 18:51:07,884 ] 80 heartDiagnostics - INFO - Generating Univariate Visualizations...
+[ 2026-06-13 18:51:08,817 ] 95 heartDiagnostics - INFO - Generating Bivariate Visualizations against Target...
+[ 2026-06-13 18:51:09,995 ] 36 heartDiagnostics - INFO - Initiating Automated Quality & Distribution Assessment...
+[ 2026-06-13 18:51:09,996 ] 44 heartDiagnostics - WARNING - Feature 'ca' exceeds missing threshold (98.2%). Flagging for drop.
+[ 2026-06-13 18:51:09,996 ] 44 heartDiagnostics - WARNING - Feature 'thal' exceeds missing threshold (76.9%). Flagging for drop.
+[ 2026-06-13 18:51:09,997 ] 56 heartDiagnostics - INFO - [age] Distribution Skewness: -0.18
+[ 2026-06-13 18:51:09,999 ] 56 heartDiagnostics - INFO - [trestbps] Distribution Skewness: 0.45
+[ 2026-06-13 18:51:10,000 ] 56 heartDiagnostics - INFO - [chol] Distribution Skewness: -0.23
+[ 2026-06-13 18:51:10,001 ] 56 heartDiagnostics - INFO - [thalach] Distribution Skewness: -0.05
+[ 2026-06-13 18:51:10,003 ] 56 heartDiagnostics - INFO - [oldpeak] Distribution Skewness: 1.03
+[ 2026-06-13 18:51:10,019 ] 76 heartDiagnostics - INFO - EDA Insights successfully committed to config.yaml.
+[ 2026-06-13 18:51:10,032 ] 141 heartDiagnostics - WARNING - Truncated columns violating 50% missing threshold: ['ca', 'thal']
+[ 2026-06-13 18:51:10,033 ] 144 heartDiagnostics - INFO - Executing dynamic imputation strategies based on skew/outlier presence...
+[ 2026-06-13 18:51:10,034 ] 157 heartDiagnostics - INFO - Resolved NaN values in [chol] using mean strategy.
+[ 2026-06-13 18:51:10,035 ] 157 heartDiagnostics - INFO - Resolved NaN values in [exang] using mode strategy.
+[ 2026-06-13 18:51:10,036 ] 157 heartDiagnostics - INFO - Resolved NaN values in [fbs] using mode strategy.
+[ 2026-06-13 18:51:10,037 ] 157 heartDiagnostics - INFO - Resolved NaN values in [oldpeak] using median strategy.
+[ 2026-06-13 18:51:10,037 ] 157 heartDiagnostics - INFO - Resolved NaN values in [restecg] using mode strategy.
+[ 2026-06-13 18:51:10,038 ] 157 heartDiagnostics - INFO - Resolved NaN values in [slope] using mode strategy.
+[ 2026-06-13 18:51:10,039 ] 157 heartDiagnostics - INFO - Resolved NaN values in [thalach] using mean strategy.
+[ 2026-06-13 18:51:10,040 ] 157 heartDiagnostics - INFO - Resolved NaN values in [trestbps] using median strategy.
+[ 2026-06-13 18:51:10,040 ] 166 heartDiagnostics - INFO - Executing clinical feature engineering step...
+[ 2026-06-13 18:51:10,043 ] 173 heartDiagnostics - INFO - Successfully calculated 3-stage severity maps: [oldpeak_ordinal]
+[ 2026-06-13 18:51:10,044 ] 182 heartDiagnostics - INFO - Successfully engineered 3-stage diagnostic brackets: [bp_ordinal]
+[ 2026-06-13 18:51:10,044 ] 32 heartDiagnostics - INFO - Writing fully processed matrix to disk path: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 18:51:10,581 ] 22 heartDiagnostics - INFO - Initializing Runtime Data Quality Gate...
+[ 2026-06-13 18:51:10,588 ] 80 heartDiagnostics - INFO - Target Distribution Check Passed (Healthy): Class 0 (40.0%), Class 1 (60.0%)
+[ 2026-06-13 18:51:10,588 ] 45 heartDiagnostics - INFO - Initializing hyperparameter tuning and model optimization sweeps...
+[ 2026-06-13 18:51:10,612 ] 59 heartDiagnostics - INFO - Compiling URI mapping string using driver: mysql+pymysql
+[ 2026-06-13 18:51:12,719 ] 59 heartDiagnostics - INFO - Extracting analytical targets from storage array: C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\artifacts\processed_clinical_data.csv
+[ 2026-06-13 18:51:12,779 ] 93 heartDiagnostics - INFO - Data partitioning completed. Training rows: 492 | Test rows: 123
+[ 2026-06-13 18:51:12,798 ] 66 heartDiagnostics - INFO - Assembling ColumnTransformer paths. One-Hot features: [] | Ordinal encoded: ['sex', 'cp', 'fbs', 'restecg', 'exang', 'slope', 'oldpeak_ordinal', 'bp_ordinal']
+[ 2026-06-13 18:51:12,798 ] 123 heartDiagnostics - INFO - Initializing hyperparameter grid optimization rules for: [knn]
+[ 2026-06-13 18:51:12,798 ] 129 heartDiagnostics - INFO - Distance-sensitive algorithm detected [KNN]. Nesting StandardScaler within the preprocessor execution lane.
+[ 2026-06-13 18:51:13,538 ] 149 heartDiagnostics - INFO - Executing optimization fit iterations for knn...
+[ 2026-06-13 18:51:59,670 ] 174 heartDiagnostics - INFO - [KNN] Performance metrics: {'accuracy': 0.8292682926829268, 'precision': 0.8441558441558441, 'recall': 0.8783783783783784, 'f1_score': 0.8609271523178808}
+[ 2026-06-13 18:52:00,065 ] 53 heartDiagnostics - CRITICAL - PIPELINE HALTED CRITICALLY: INVALID_PARAMETER_VALUE: Invalid model name ('models/knn') provided. Model name must be a non-empty string and cannot contain the following characters: ('/', ':', '.', '%', '"', "'")
+Traceback (most recent call last):
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\run_pipeline.py", line 48, in run_entire_pipeline
+    trainer.run_experiment_suite()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\source\train.py", line 178, in run_experiment_suite
+    mlflow.sklearn.log_model(best_pipeline, artifact_path=f"models/{model_key}")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\sklearn\__init__.py", line 478, in log_model
+    return Model.log(
+           ~~~~~~~~~^
+        artifact_path=artifact_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\models\model.py", line 1167, in log
+    model = _create_logged_model(
+        # TODO: Update model name
+    ...<9 lines>...
+        uses_uv=kwargs.get("uv_project_path") is not None or _is_uv_auto_detected(),
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\tracking\fluent.py", line 2605, in _create_logged_model
+    return MlflowClient()._create_logged_model(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        experiment_id=experiment_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        uses_uv=uses_uv,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\tracking\client.py", line 5814, in _create_logged_model
+    return self._tracking_client.create_logged_model(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        experiment_id=experiment_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        uses_uv=uses_uv,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\telemetry\track.py", line 30, in wrapper
+    result = func(*args, **kwargs)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\tracking\_tracking_service\client.py", line 879, in create_logged_model
+    return self.store.create_logged_model(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        experiment_id=experiment_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        model_type=model_type,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\store\tracking\rest_store.py", line 1187, in create_logged_model
+    response_proto = self._call_endpoint(CreateLoggedModel, req_body)
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\store\tracking\rest_store.py", line 243, in _call_endpoint
+    return call_endpoint(
+        self.get_host_creds(),
+    ...<4 lines>...
+        retry_timeout_seconds=retry_timeout_seconds,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\rest_utils.py", line 670, in call_endpoint
+    response = verify_rest_response(
+        response,
+        endpoint,
+        expected_status=expected_status,
+    )
+  File "C:\Users\JIBO\data_science_projects\disease_risk_prediction_project\venv\Lib\site-packages\mlflow\utils\rest_utils.py", line 377, in verify_rest_response
+    raise RestException(json.loads(response.text))
+mlflow.exceptions.RestException: INVALID_PARAMETER_VALUE: Invalid model name ('models/knn') provided. Model name must be a non-empty string and cannot contain the following characters: ('/', ':', '.', '%', '"', "'")
